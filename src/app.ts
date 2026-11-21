@@ -5,10 +5,12 @@ import doctorRoutes from './routes/doctors';
 import appointmentRoutes from './routes/appointments';
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './config/swagger';
-
+import cors from 'cors';
+import dns from 'dns';
 
 export const app: Application = express();
 app.use(express.json());
+dns.setServers(['8.8.8.8', '8.8.4.4']); // Set DNS server to googles public DNS server, this is to avoid the DNS error of Mongo that I receive from the Gateway Accomodations restrictive ISP 
 
 // the ping route (To display my name)
 app.get("/ping", async (_req : Request, res: Response) => {
@@ -25,6 +27,9 @@ app.use((req, _res, next) => {
 
 // Added authentication on the routes directly
 // Tells the app to use the patient route
+// USING CORS
+app.use(cors());
+
 app.use('/api/patient', patientRoutes);  
 // Use the MedicalRecord Route
 app.use('/api/medicalrecords', medicalrecordRoutes);
