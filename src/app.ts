@@ -29,6 +29,7 @@ app.use((req, _res, next) => {
 // Tells the app to use the patient route
 // USING CORS
 app.use(cors());
+app.use((_req, _res, next) => setTimeout(next, 2000));
 
 app.use('/api/patient', patientRoutes);  
 // Use the MedicalRecord Route
