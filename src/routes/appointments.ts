@@ -14,9 +14,9 @@ router.get('/' ,AppointmentsController.getAppointments);
 // get the Appointment by ID route
 router.get('/:id' ,AppointmentsController.getAppointmentById); 
 // create a new Appointment route
-router.post('/', validate(createAppointmentZSchema) , AppointmentsController.createAppointment); 
+router.post('/', authenticateJWT, validate(createAppointmentZSchema) , AppointmentsController.createAppointment); 
 // update a Appointment by its ID
-router.put('/:id',validate(updateAppointmentZSchema), AppointmentsController.updateAppointment); 
+router.put('/:id', authenticateJWT, validate(updateAppointmentZSchema), AppointmentsController.updateAppointment); 
 // delete a Appointment by its ID
 router.delete('/:id', authenticateJWT, AppointmentsController.deleteAppointment); 
 

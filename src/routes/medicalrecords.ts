@@ -14,9 +14,9 @@ router.get('/' ,medicalRecordsController.getMedicalRecords);
 // get the MedicalRecord by ID route
 router.get('/:id' ,medicalRecordsController.getMedicalRecordById); 
 // create a new MedicalRecord route
-router.post('/', validate(createMedicalRecordZSchema) , medicalRecordsController.createMedicalRecord); 
+router.post('/', authenticateJWT, validate(createMedicalRecordZSchema) , medicalRecordsController.createMedicalRecord); 
 // update a MedicalRecord by its ID
-router.put('/:id', validate(updateMedicalRecordZSchema), medicalRecordsController.updateMedicalRecord); 
+router.put('/:id', authenticateJWT,validate(updateMedicalRecordZSchema), medicalRecordsController.updateMedicalRecord); 
 // delete a MedicalRecord by its ID
 router.delete('/:id', authenticateJWT, medicalRecordsController.deleteMedicalRecord); 
 

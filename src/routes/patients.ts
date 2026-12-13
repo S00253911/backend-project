@@ -14,9 +14,9 @@ router.get('/' ,patientController.getPatients);
 // get the patient by ID route
 router.get('/:id' ,patientController.getPatientById); 
 // create a new patient route
-router.post('/', validate(createPatientZSchema) , patientController.createPatient); 
+router.post('/', authenticateJWT, validate(createPatientZSchema) , patientController.createPatient); 
 // update a patient by its ID
-router.put('/:id', validate(updatePatientZSchema), patientController.updatePatient); 
+router.put('/:id', authenticateJWT,validate(updatePatientZSchema), patientController.updatePatient); 
 // delete a patient by its ID
 router.delete('/:id', authenticateJWT, patientController.deletePatient); 
 
