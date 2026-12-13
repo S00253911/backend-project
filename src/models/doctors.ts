@@ -1,6 +1,8 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema, Types } from 'mongoose';
 import { IPatient } from './patients'; // importing the IDoctor interface    
 import { z } from 'zod';
+
+const objectId = z.string().regex(/^[a-f\d]{24}$/i, 'Invalid ID');
 
 // ZOD Validation Schema for Creating a Doctor
 export const createDoctorZSchema = z.object({
@@ -17,7 +19,8 @@ export const updateDoctorZSchema = z.object({
     firstName: z.string().min(2).max(40),
     lastName: z.string().min(2).max(40),
     specialization: z.string(),
-    age: z.number().min(0)
+    age: z.number().min(0),
+    attendingPatients: z.array(objectId)
 });
 
 export interface IDoctor{ // Doctor Interface

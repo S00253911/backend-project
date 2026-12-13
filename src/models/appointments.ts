@@ -1,10 +1,13 @@
-import {Schema, model} from 'mongoose';
+import {Schema, Types, model} from 'mongoose';
 import { IPatient } from './patients';
 import { IDoctor } from './doctors';
 import { z } from 'zod';
 
+const objectId = z.string().regex(/^[a-f\d]{24}$/i, 'Invalid ID');
 // ZOD Validation Schema for Creating an Appointment
 export const createAppointmentZSchema = z.object({
+    patient: objectId,
+    doctor: objectId,
     date: z.coerce.date(), // ALLOWS INPUT OF STRING VALUE FOR DATE
     time: z.string(),
     reason: z.string().min(10)
@@ -12,14 +15,16 @@ export const createAppointmentZSchema = z.object({
 });
 // ZOD Validation Schema for Updating an Appointment
 export const updateAppointmentZSchema = z.object({
+    patient: objectId,
+    doctor: objectId,
     date: z.coerce.date(),
     time: z.string().min(1),
     reason: z.string().min(10)
 });
 
 export interface IAppointment{ // Patient Appointment Interface
-    patient: IPatient;
-    doctor: IDoctor;
+    patient: Types.ObjectId;
+    doctor: Types.ObjectId;
     date: Date;
     time: string;
     reason: string;

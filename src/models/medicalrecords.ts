@@ -1,9 +1,14 @@
-import {Schema, model} from 'mongoose';
+import {Schema, Types, model} from 'mongoose';
 import { IPatient } from './patients';
 import { IDoctor } from './doctors';
 import { z } from 'zod';
 
+const objectId = z.string().regex(/^[a-f\d]{24}$/i, 'Invalid ID');
+
+
 export const createMedicalRecordZSchema = z.object({
+    patient: objectId,
+    doctor: objectId,
     date: z.coerce.date().max(Date.now()+2*365*24*60*60*1000).min(Date.now()),
     diagnosis: z.string().min(10).max(40),
     treatment: z.string().min(10).max(40),
@@ -11,6 +16,8 @@ export const createMedicalRecordZSchema = z.object({
 });
 
 export const updateMedicalRecordZSchema = z.object({
+    patient: objectId,
+    doctor: objectId,
     date: z.coerce.date().max(Date.now()+2*365*24*60*60*1000).min(Date.now(), "Date cannot be in the past"),
     diagnosis: z.string().min(10).max(40),
     treatment: z.string().min(10).max(40),
