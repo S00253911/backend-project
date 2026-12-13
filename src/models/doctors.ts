@@ -5,18 +5,18 @@ import { z } from 'zod';
 // ZOD Validation Schema for Creating a Doctor
 export const createDoctorZSchema = z.object({
     title: z.string().min(2),
-    firstName: z.string().min(1),
-    lastName: z.string().min(1),
+    firstName: z.string().min(2).max(40),
+    lastName: z.string().min(2).max(40),
     specialization: z.string().min(5),
     age: z.number().min(18)
 
 });
 // ZOD Validation Schema for Updating a Doctor
 export const updateDoctorZSchema = z.object({
-    title: z.string().min(1),
-    firstName: z.string().min(1),
-    lastName: z.string().min(1),
-    specialization: z.string().min(1),
+    title: z.string().min(2).max(40),
+    firstName: z.string().min(2).max(40),
+    lastName: z.string().min(2).max(40),
+    specialization: z.string(),
     age: z.number().min(0)
 });
 
@@ -35,7 +35,7 @@ const doctorSchema = new Schema<IDoctor>(
         firstName: {type: String, required: true},
         lastName: {type: String, required: true},
         specialization: {type: String, required: true},
-        age: {type: Number, min: 0},
+        age: {type: Number, min: 0, required: true},
         attendingPatients: [{type: Schema.Types.ObjectId, ref: 'Patient'}]
     },
     {timestamps: true}

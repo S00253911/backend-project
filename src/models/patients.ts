@@ -3,17 +3,17 @@ import { IDoctor } from './doctors'; // importing the IDoctor interface
 import { z } from 'zod';
 
 export const createPatientZSchema = z.object({
-    firstName: z.string().min(1),
-    lastName: z.string().min(1),
-    age: z.number(),
-    eirCode: z.string().min(1),
+    firstName: z.string().min(2).max(40),
+    lastName: z.string().min(2).max(40),
+    age: z.number().min(0),
+    eirCode: z.string().min(7).max(7),
 });
 
 export const updatePatientZSchema = z.object({
-    firstName: z.string().min(1),
-    lastName: z.string().min(1),
-    age: z.number(),
-    eirCode: z.string().min(1),
+    firstName: z.string().min(2).max(40),
+    lastName: z.string().min(2).max(40),
+    age: z.number().min(0),
+    eirCode: z.string().min(7).max(7),
 });
 
 export interface IPatient{ // Patient Interface
