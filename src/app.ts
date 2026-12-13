@@ -7,10 +7,13 @@ import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './config/swagger';
 import cors from 'cors';
 import dns from 'dns';
+import authRoutes from './routes/auth';
 
 export const app: Application = express();
 app.use(express.json());
 dns.setServers(['8.8.8.8', '8.8.4.4']); // Set DNS server to googles public DNS server, this is to avoid the DNS error of Mongo that I receive from the Gateway Accomodations restrictive ISP 
+
+app.use('/api/auth', authRoutes); // Use the Auth Route
 
 // the ping route (To display my name)
 app.get("/ping", async (_req : Request, res: Response) => {

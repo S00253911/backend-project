@@ -7,6 +7,9 @@ const envSchema = z.object({
     PORT: z.coerce.number().int().positive(),
     NODE_ENV: z.enum(["development", "test", "production"]),
     MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
+    JWT_SECRET: z.string().min(32, "THIS IS A SUPER SECRET THAT IS ATLEAST 32 CHARACTERS LONG AND IS ONLY FOR DOCTORS"),
+    JWT_EXPIRES_IN: z.string().default("1h"),
+
 });
 
 const result = envSchema.safeParse(process.env);
@@ -22,4 +25,7 @@ export const env = {
     port: Number(process.env.PORT ?? 3001),
     nodeEnv: process.env.NODE_ENV ?? "development",
     mongoURI: process.env.MONGODB_URI ?? "",
+    jwtSecret: result.data.JWT_SECRET,
+    jwtExpiresIn: result.data.JWT_EXPIRES_IN,
+
 };
