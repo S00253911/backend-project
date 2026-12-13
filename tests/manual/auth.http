@@ -16,7 +16,18 @@ x-api-key: auth
 }
 
 ###
+# @name postAUser
 
+POST {{endpointRegister}} HTTP/1.1
+Content-Type: application/json
+x-api-key: auth
+
+{ "name" : "Santa Claus",
+"email" : "santa@example.com",
+"password" : "santa123"
+}
+
+###
 # @name login
 POST {{endpointLogin}} HTTP/1.1
 Content-Type: application/json
