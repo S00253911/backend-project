@@ -37,18 +37,14 @@ import { z } from 'zod';
 
 
 export const registerZSchema = z.object({
-  body: z.object({
     name: z.string().min(1),
     email: z.email().toLowerCase(),
-    password: z.string().min(6).max(64),
-  }),
+    password: z.string().min(6).max(64)
 });
 
 export const loginZSchema = z.object({
-  body: z.object({
     email: z.email().toLowerCase(),
-    password: z.string().min(1).max(64),
-  }),
+    password: z.string().min(1).max(64)
 });
 
 
@@ -56,7 +52,7 @@ const userSchema = new Schema<IUser>(
   {
     name: { type: String, required: true },
     email: { type: String, required: true, lowercase: true, trim: true, unique: true },
-    passwordHash: { type: String, required: true },
+    passwordHash: { type: String, required: true, select: false }, // select: false ensures that the passwordHash is not returned in queries by default
   },
   { timestamps: true }
 );

@@ -3,6 +3,7 @@ import { PatientController } from '../controllers/patients';
 import { createPatientZSchema } from '../models/patients';
 import { updatePatientZSchema } from '../models/patients';
 import {validate} from '../middleware/validate.middleware';
+import { authenticateJWT } from '../middleware/auth.middleware';
 
 
 const router = Router(); 
@@ -17,6 +18,6 @@ router.post('/', validate(createPatientZSchema) , patientController.createPatien
 // update a patient by its ID
 router.put('/:id', validate(updatePatientZSchema), patientController.updatePatient); 
 // delete a patient by its ID
-router.delete('/:id', patientController.deletePatient); 
+router.delete('/:id', authenticateJWT, patientController.deletePatient); 
 
 export default router; 

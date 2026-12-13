@@ -10,6 +10,8 @@ import dns from 'dns';
 import authRoutes from './routes/auth';
 
 export const app: Application = express();
+// USING CORS
+app.use(cors());
 app.use(express.json());
 dns.setServers(['8.8.8.8', '8.8.4.4']); // Set DNS server to googles public DNS server, this is to avoid the DNS error of Mongo that I receive from the Gateway Accomodations restrictive ISP 
 
@@ -30,8 +32,7 @@ app.use((req, _res, next) => {
 
 // Added authentication on the routes directly
 // Tells the app to use the patient route
-// USING CORS
-app.use(cors());
+
 app.use((_req, _res, next) => setTimeout(next, 2000));
 
 app.use('/api/patient', patientRoutes);  

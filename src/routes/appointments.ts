@@ -4,7 +4,7 @@ import { } from '../middleware/auth.middleware';
 import { createAppointmentZSchema } from '../models/appointments';
 import { updateAppointmentZSchema } from '../models/appointments';
 import {validate} from '../middleware/validate.middleware';
-
+import { authenticateJWT } from '../middleware/auth.middleware';
 
 const router = Router(); 
 const AppointmentsController = new AppointmentController(); 
@@ -18,6 +18,6 @@ router.post('/', validate(createAppointmentZSchema) , AppointmentsController.cre
 // update a Appointment by its ID
 router.put('/:id',validate(updateAppointmentZSchema), AppointmentsController.updateAppointment); 
 // delete a Appointment by its ID
-router.delete('/:id' ,AppointmentsController.deleteAppointment); 
+router.delete('/:id', authenticateJWT, AppointmentsController.deleteAppointment); 
 
 export default router; 

@@ -1,0 +1,51 @@
+@endpointRegister = http://localhost:3001/api/auth/register
+@endpointLogin = http://localhost:3001/api/auth/login
+@endpointMe = http://localhost:3001/api/auth/me
+
+@endpoint = http://localhost:3001/api/
+
+# @name postAUser
+
+POST {{endpointRegister}} HTTP/1.1
+Content-Type: application/json
+x-api-key: auth
+
+{ "name" : "RyanJCrumley",
+"email" : "ryanPROJECT@example.com",
+"password" : "password123"
+}
+
+###
+
+# @name login
+POST {{endpointLogin}} HTTP/1.1
+Content-Type: application/json
+x-api-key: auth
+
+{
+    "email": "ryanPROJECT@example.com",
+    "password": "password123"
+}
+
+###
+
+GET {{endpointMe}} HTTP/3.0
+Authorization: Bearer {{accessToken}}
+
+###
+
+@accessToken = {{login.response.body.token}}
+
+DELETE {{endpoint}}/cars/6ab529d52be13fad2bc1d9b7 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+@cookieValue = {{login.response.headers.Set-Cookie}}
+
+POST {{endpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+###
+POST {{endpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}

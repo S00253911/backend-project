@@ -1,6 +1,6 @@
 import { Router } from 'express'; 
 import { MedicalRecordController } from '../controllers/medicalrecords'; 
-import { } from '../middleware/auth.middleware';
+import { authenticateJWT } from '../middleware/auth.middleware';
 import { createMedicalRecordZSchema } from '../models/medicalrecords';
 import { updateMedicalRecordZSchema } from '../models/medicalrecords';
 import {validate} from '../middleware/validate.middleware';
@@ -18,6 +18,6 @@ router.post('/', validate(createMedicalRecordZSchema) , medicalRecordsController
 // update a MedicalRecord by its ID
 router.put('/:id', validate(updateMedicalRecordZSchema), medicalRecordsController.updateMedicalRecord); 
 // delete a MedicalRecord by its ID
-router.delete('/:id', medicalRecordsController.deleteMedicalRecord); 
+router.delete('/:id', authenticateJWT, medicalRecordsController.deleteMedicalRecord); 
 
 export default router; 
